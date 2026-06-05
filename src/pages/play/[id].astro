@@ -1,0 +1,183 @@
+---
+import "../../styles/global.css";
+
+export const prerender = false;
+
+type Match = {
+  MatchID: string;
+  IframeURL: string;
+};
+
+const { id } = Astro.params;
+
+const res = await fetch(
+  "https://opensheet.elk.sh/1vpV6z-RlvUhtLVpzngiHiKavo19VNFPQHuhy1ndJsHI/1",
+);
+
+const matches: Match[] = await res.json();
+
+const match = matches.find((m) => m.MatchID === id);
+
+if (!match) return Astro.redirect("/");
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Stream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="text/javascript" data-cfasync="false">
+      /*<![CDATA[/* */
+      (function () {
+        var f = window,
+          o = "a87676653363e404276efa598a496750",
+          g = [
+            ["siteId", 669 - 556 + 61 + 506 - 86 + 5278574],
+            ["minBid", 0],
+            ["popundersPerIP", "0:1"],
+            ["delayBetween", 0],
+            ["default", "SElHSCBDUE0="],
+            ["defaultPerDay", 0],
+            ["topmostLayer", "auto"],
+          ],
+          e = [
+            "d3d3LmRpc3BsYXl2ZXJ0aXNpbmcuY29tL3lqcXVlcnkuaW1nYXJlYXNlbGVjdC5taW4uY3Nz",
+            "ZDNtem9rdHk5NTFjNXcuY2xvdWRmcm9udC5uZXQvWi94Ym9vdHN0cmFwLWNvbG9ycGlja2VyLm1pbi5qcw==",
+          ],
+          c = -1,
+          s,
+          h,
+          v = function () {
+            clearTimeout(h);
+            c++;
+            if (e[c] && !(1797887577000 < new Date().getTime() && 1 < c)) {
+              s = f.document.createElement("script");
+              s.type = "text/javascript";
+              s.async = !0;
+              var y = f.document.getElementsByTagName("script")[0];
+              s.src = "https://" + atob(e[c]);
+              s.crossOrigin = "anonymous";
+              s.onerror = v;
+              s.onload = function () {
+                clearTimeout(h);
+                f[o.slice(0, 16) + o.slice(0, 16)] || v();
+              };
+              h = setTimeout(v, 5e3);
+              y.parentNode.insertBefore(s, y);
+            }
+          };
+        if (!f[o]) {
+          try {
+            Object.freeze((f[o] = g));
+          } catch (e) {}
+          v();
+        }
+      })();
+      /*]]>/* */
+    </script>
+  </head>
+
+  <body class="bg-[#09090f] min-h-screen">
+    <main class="w-full max-w-7xl mx-auto px-4 py-6">
+      <div class="flex flex-col lg:flex-row gap-6">
+        <div class="flex-1">
+          <div class="w-full flex justify-start my-3">
+            <div class="w-full max-w-[728px]">
+              <script is:inline>
+                atOptions = {
+                  key: "c517ae9a87c81916bf5a78e3b5972fc6",
+                  format: "iframe",
+                  height: 90,
+                  width: 728,
+                  params: {},
+                };
+              </script>
+              <script
+                is:inline
+                src="https://bentadaptation.com/c517ae9a87c81916bf5a78e3b5972fc6/invoke.js"
+              ></script>
+            </div>
+          </div>
+
+          <p
+            class="text-[#c084fc] text-sm md:text-base font-medium mb-4 text-center lg:text-left"
+          >
+            Stream will work 10 minutes before the event
+          </p>
+
+          <div
+            class="w-full max-w-5xl mx-aut rounded-lg overflow-hidden shadow-lg"
+          >
+            <div class="aspect-video w-full">
+              <iframe
+                src={match.IframeURL}
+                allowfullscreen
+                scrolling="no"
+                frameborder="0"
+                class="w-full h-full block"></iframe>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-start my-3">
+            <div class="w-full max-w-[728px]">
+              <script is:inline>
+                atOptions = {
+                  key: "c517ae9a87c81916bf5a78e3b5972fc6",
+                  format: "iframe",
+                  height: 90,
+                  width: 728,
+                  params: {},
+                };
+              </script>
+              <script
+                is:inline
+                src="https://bentadaptation.com/c517ae9a87c81916bf5a78e3b5972fc6/invoke.js"
+              ></script>
+            </div>
+          </div>
+        </div>
+
+        <aside class="w-full lg:w-[320px] space-y-4">
+          <div class="p-2 rounded-lg h-[250px]">
+            <script is:inline>
+              atOptions = {
+                key: "0b2f1b7a9c518c02603c4ae174d04237",
+                format: "iframe",
+                height: 250,
+                width: 300,
+                params: {},
+              };
+            </script>
+            <script
+              is:inline
+              src="https://bentadaptation.com/0b2f1b7a9c518c02603c4ae174d04237/invoke.js"
+            ></script>
+          </div>
+
+          <div class="p-2 rounded-lg h-[300px]">
+            <script is:inline>
+              atOptions = {
+                key: "0b2f1b7a9c518c02603c4ae174d04237",
+                format: "iframe",
+                height: 250,
+                width: 300,
+                params: {},
+              };
+            </script>
+            <script
+              is:inline
+              src="https://bentadaptation.com/0b2f1b7a9c518c02603c4ae174d04237/invoke.js"
+            ></script>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

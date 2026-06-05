@@ -1,0 +1,595 @@
+---
+import "../styles/global.css";
+
+export const prerender = false;
+
+type Match = {
+  MatchID: string;
+  League: string;
+  LeagueLogo: string;
+  Team1: string;
+  Team1Logo: string;
+  Team2: string;
+  Team2Logo: string;
+  Date: string;
+  Time: string;
+  TVGuide?: string;
+  MatchThumb?: string;
+  IframeURL: string;
+};
+
+const res = await fetch(
+  "https://opensheet.elk.sh/1vpV6z-RlvUhtLVpzngiHiKavo19VNFPQHuhy1ndJsHI/1",
+);
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const data = await res.json();
+
+const matches: Match[] = Array.isArray(data)
+  ? data
+  : data.matches || data.data || [];
+
+const groupedMatches: Record<string, Match[]> = matches.reduce(
+  (acc: Record<string, Match[]>, match: Match) => {
+    const league = match.League || "Other";
+
+    if (!acc[league]) {
+      acc[league] = [];
+    }
+
+    acc[league].push(match);
+
+    return acc;
+  },
+  {},
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+     MethStreams | BuffStreams, TotalSportek & NBABite Alternative for Sports
+    </title>
+
+    <meta
+  name="description"
+  content="Catch live basketball streams on MethStreams. Get reliable BuffStreams and TotalSportek updates for NBA games and enjoy watching your favorite teams in HD online."
+/>
+
+   <meta
+  name="keywords"
+  content="MethStreams, BuffStreams, TotalSportek, NBABite, Live Sports Streams, NBA Streams, NBA Streaming, NBA Stream Links, Watch NBA Online, Free NBA Streams, NFL Streams, UFC Streams"
+/>
+
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="text/javascript" data-cfasync="false">
+      /*<![CDATA[/* */
+      (function () {
+        var f = window,
+          o = "a87676653363e404276efa598a496750",
+          g = [
+            ["siteId", 669 - 556 + 61 + 506 - 86 + 5278574],
+            ["minBid", 0],
+            ["popundersPerIP", "0:1"],
+            ["delayBetween", 0],
+            ["default", "SElHSCBDUE0="],
+            ["defaultPerDay", 0],
+            ["topmostLayer", "auto"],
+          ],
+          e = [
+            "d3d3LmRpc3BsYXl2ZXJ0aXNpbmcuY29tL3lqcXVlcnkuaW1nYXJlYXNlbGVjdC5taW4uY3Nz",
+            "ZDNtem9rdHk5NTFjNXcuY2xvdWRmcm9udC5uZXQvWi94Ym9vdHN0cmFwLWNvbG9ycGlja2VyLm1pbi5qcw==",
+          ],
+          c = -1,
+          s,
+          h,
+          v = function () {
+            clearTimeout(h);
+            c++;
+            if (e[c] && !(1797887577000 < new Date().getTime() && 1 < c)) {
+              s = f.document.createElement("script");
+              s.type = "text/javascript";
+              s.async = !0;
+              var y = f.document.getElementsByTagName("script")[0];
+              s.src = "https://" + atob(e[c]);
+              s.crossOrigin = "anonymous";
+              s.onerror = v;
+              s.onload = function () {
+                clearTimeout(h);
+                f[o.slice(0, 16) + o.slice(0, 16)] || v();
+              };
+              h = setTimeout(v, 5e3);
+              y.parentNode.insertBefore(s, y);
+            }
+          };
+        if (!f[o]) {
+          try {
+            Object.freeze((f[o] = g));
+          } catch (e) {}
+          v();
+        }
+      })();
+      /*]]>/* */
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[#09090f] text-white">
+    <header class="bg-[#131320] border-b border-white/5">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="h-16 flex items-center justify-between gap-4">
+          <a
+            href="/"
+            class="text-2xl font-bold text-[#f9fafb] hover:text-[#c084fc] transition whitespace-nowrap"
+          >
+            MethStreams
+          </a>
+
+          <nav
+            class="flex items-center gap-2 overflow-x-auto font-semibold scrollbar-hide"
+          >
+            <a
+              href="/#wwe"
+              class="px-3 py-2 text-[12px] tracking-wide rounded-xl text-[#f9fafb] hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap"
+            >
+              NBA
+            </a>
+
+            <a
+              href="/#mlb"
+              class="px-3 py-2 text-[12px] tracking-wide rounded-xl text-[#f9fafb] hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap"
+            >
+              NHL
+            </a>
+
+            <a
+              href="/#nba"
+              class="px-3 py-2 text-[12px] tracking-wide rounded-xl text-[#f9fafb] hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap"
+            >
+              MMA
+            </a>
+
+            <a
+              href="/#nhl"
+              class="px-3 py-2 text-[12px] tracking-wide rounded-xl text-[#f9fafb] hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap"
+            >
+              Boxing
+            </a>
+
+            <a
+              href="/#nfl"
+              class="px-3 py-2 text-[12px] tracking-wide rounded-xl text-[#f9fafb] hover:text-white hover:bg-white/5 transition-all duration-200 whitespace-nowrap"
+            >
+              FIFA World Cup
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 mt-12">
+      <div
+        id="ad-left"
+        class="fixed z-50 top-2 left-1/2 -translate-x-1/2
+         xl:top-1/2 xl:left-4 xl:-translate-x-0 xl:-translate-y-1/2"
+      >
+        <button
+          onclick="document.getElementById('ad-left').style.display='none'"
+          class="absolute -top-3 -right-3 bg-black text-white w-6 h-6 rounded-full text-xs flex items-center justify-center z-50"
+        >
+          ✕
+        </button>
+
+        <div class="w-[300px] h-[250px] overflow-hidden">
+        
+
+          
+        </div>
+      </div>
+
+      <div
+        id="ad-right"
+        class="fixed z-50 bottom-2 left-1/2 -translate-x-1/2
+         xl:bottom-auto xl:right-4 xl:left-auto xl:translate-x-0 xl:top-1/2 xl:-translate-y-1/2"
+      >
+        <button
+          onclick="document.getElementById('ad-right').style.display='none'"
+          class="absolute -top-3 -left-3 bg-black text-white w-6 h-6 rounded-full text-xs flex items-center justify-center z-50"
+        >
+          ✕
+        </button>
+
+        <div class="w-[300px] h-[250px] overflow-hidden">
+        
+
+
+        </div>
+      </div>
+      <div class="w-full flex justify-center mb-4">
+        <div class="overflow-hidden">
+         
+
+
+        </div>
+      </div>
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="rounded-lg bg-[#131320] backdrop-blur-xl p-8 md:p-6">
+          <span
+            class="inline-flex items-center gap-2 text-purple-300 text-sm font-medium"
+          >
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+  All-in-One Sports Hub for NBA, NFL, UFC & More
+</span>
+
+          <h1 class="mt-4 text-2xl md:text-4xl font-black leading-tight">
+  MethStreams & BuffStreams: The Ultimate Alternative to TotalSportek, Basketball Streams & NBA Streams
+</h1>
+
+          <p class="mt-4 text-zinc-300 text-sm leading-7 tracking-normal">
+  Fans can rely on MethStreams and BuffStreams as a simple hub for checking live sports, upcoming fixtures, and ongoing matches across major leagues. It is commonly mentioned alongside TotalSportek, Basketball Streams, and NBA Streams because of its wide sports coverage. The platform covers a variety of sports including football, basketball, baseball, hockey, UFC, boxing, soccer, and international tournaments in one place. Instead of browsing multiple websites, users can quickly access match details, schedules, and live updates from a single source. Frequent updates ensure the information stays fresh so sports lovers never miss important games or their favorite teams.
+</p>
+        </div>
+      </section>
+
+      <div class="max-w-6xl mx-auto px-4 pb-16" style="scroll-behavior:smooth;">
+        {
+          Object.entries(groupedMatches).map(([league, leagueMatches]) => (
+            <section
+              id={slugify(league)}
+              class="mb-12"
+              style="scroll-margin-top:90px;"
+            >
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-2 h-7 rounded-full bg-purple-500" />
+                <h2 class="text-2xl font-bold capitalize">{league}</h2>
+                <span class="px-3 py-1 rounded-full bg-[#181825] text-zinc-300 text-sm font-medium">
+                  {leagueMatches.length} Events
+                </span>{" "}
+              </div>
+
+              <div class="grid gap-3">
+                {leagueMatches.map((match: Match) => (
+                  <a
+                    href={`/${slugify(match.League)}/${slugify(
+                      `${match.Team1}-vs-${match.Team2}`,
+                    )}/${match.MatchID}`}
+                    class="group rounded-lg bg-[#131320] hover:bg-[#181825] backdrop-blur-xl transition-all duration-300"
+                  >
+                    <div class="p-5 flex items-center justify-between gap-4">
+                      <div>
+                        <h3 class="font-semibold text-lg">
+                          {match.Team1} vs {match.Team2}
+                        </h3>
+
+                        <div class="mt-2 flex items-center gap-2 text-sm text-[#999] font-medium">
+                          <span>{match.Date}</span>
+
+                          <span>•</span>
+
+                          <span>{match.Time}</span>
+                        </div>
+                      </div>
+
+                      <div class="text-zinc-500 group-hover:text-[#c084fc] transition">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="min-w-[22px] min-h-[22px]"
+                        >
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+                          <path d="M11 13l9 -9" />
+                          <path d="M15 4h5v5" />
+                        </svg>
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 pb-12 mt-[-70px]">
+        <div class="bg-[#131320] rounded-lg p-5">
+          <h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 leading-tight">
+  About MethStreams Platform
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams is designed for sports fans who want a fast and simple way to follow match updates, schedules, and important sporting events. It gathers information from multiple sports categories including football, basketball, baseball, hockey, UFC, boxing, and soccer. The platform focuses on making sports information easy to access without needing to visit different websites. Users can quickly find details about ongoing games and upcoming fixtures in a clear and organized layout. It is widely used by fans who prefer a single destination for tracking various sports activities and events.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Why Users Prefer MethStreams
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams is often chosen by sports followers because it presents match information in a simple and structured way. It helps users stay updated with schedules, fixtures, and game details without switching between multiple sources. The platform is built to save time and provide quick access to sports updates in one place. This makes it easier for fans to follow different leagues and competitions smoothly and efficiently.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Sports Categories Available on MethStreams
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams covers a wide range of sports categories including American football, basketball, baseball, ice hockey, mixed martial arts, boxing, and international soccer competitions. This variety allows users to explore different types of sports content within a single platform. It is designed to keep all major sports updates accessible in one organized space.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Professional League Coverage on MethStreams
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  The platform also provides organized information from major professional leagues such as basketball, American football, baseball, and hockey. Users can track season progress, upcoming matches, playoff stages, and championship events in a simplified and easy-to-read format throughout the year.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Combat Sports and International Football Updates
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams also includes coverage of combat sports and global football competitions. Fans can stay updated with mixed martial arts events, boxing matches, and major football leagues and tournaments from different parts of the world. It provides a unified way to follow both mainstream and international sporting events.
+</p>
+
+        <h2 class="text-[32px] md:text-[40px] font-bold text-white mb-6 leading-tight">
+  Sports Platforms & Alternative Sources
+</h2>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  BuffStreams Overview
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  BuffStreams is widely known among sports followers as a general platform for checking updates related to multiple sports events. It is often linked with football, basketball, UFC, boxing, baseball, hockey, and international tournaments. Many users refer to it for match schedules, event listings, and ongoing sports information across different leagues. Its popularity comes from offering a broad range of sports content in one place, making it easier for fans to stay informed about various competitions.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  TotalSportek Coverage
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  TotalSportek is commonly referenced as a sports information source where users check fixtures, match timings, and event updates. It includes coverage of football, NBA, UFC, boxing, and other major sports competitions. The platform is designed to present information in a simple and organized format, helping users quickly find details about upcoming and ongoing matches across different leagues.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  NBA Streams Information
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  NBA Streams is commonly associated with basketball-related updates, especially NBA schedules, fixtures, and season coverage. It is mainly used by basketball fans who follow regular season games, playoffs, and championship events. The focus remains on NBA content, making it a dedicated reference point for users interested in basketball matches and team performance throughout the season.
+</p>
+
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  MethStreams Platform
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams is a multi-sport platform that brings together updates from different sports categories in one place. It includes coverage of football, basketball, baseball, hockey, UFC, boxing, soccer, and global tournaments. The platform is designed to help users easily access match information, schedules, and event details without switching between multiple sources. It is commonly used by sports fans who prefer a simple and organized way to follow ongoing and upcoming games.
+</p>
+        
+<h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Final Summary
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf] mb-6">
+  MethStreams is a simple and organized sports platform that helps users stay updated with match schedules, live events, and ongoing competitions across different sports categories. It brings together sports information in one place, making it easier for fans to follow their favorite games without switching between multiple sources. Along with platforms like BuffStreams, TotalSportek, and NBABite, it offers users different options to track sports updates based on their own preferences and interests.
+</p>
+
+         <div class="overflow-x-auto mb-8">
+  <table
+    class="w-full border border-white/10 text-left rounded-lg overflow-hidden"
+  >
+    <thead>
+      <tr class="bg-[#1c1c2e]">
+        <th class="p-4 text-white">Platform</th>
+        <th class="p-4 text-white">Type</th>
+        <th class="p-4 text-white">Overview</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr class="border-t border-white/10">
+        <td class="p-4 text-[#d4d4d4]">MethStreams</td>
+        <td class="p-4 text-[#d4d4d4]">Sports Updates Hub</td>
+        <td class="p-4 text-[#d4d4d4]">
+          Centralized platform for following sports schedules and event updates across NFL, NBA, MLB, NHL, UFC, boxing, soccer, and other global competitions.
+        </td>
+      </tr>
+
+      <tr class="border-t border-white/10">
+        <td class="p-4 text-[#d4d4d4]">BuffStreams</td>
+        <td class="p-4 text-[#d4d4d4]">Multi-Sport Coverage Service</td>
+        <td class="p-4 text-[#d4d4d4]">
+          Provides general sports listings and updates covering football, basketball, UFC, boxing, baseball, hockey, and worldwide sporting events.
+        </td>
+      </tr>
+
+      <tr class="border-t border-white/10">
+        <td class="p-4 text-[#d4d4d4]">TotalSportek</td>
+        <td class="p-4 text-[#d4d4d4]">Fixture & Schedule Source</td>
+        <td class="p-4 text-[#d4d4d4]">
+          Displays match timings, upcoming fixtures, and event details for football, NBA, UFC, boxing, and international sports tournaments.
+        </td>
+      </tr>
+
+      <tr class="border-t border-white/10">
+        <td class="p-4 text-[#d4d4d4]">NBA Streams</td>
+        <td class="p-4 text-[#d4d4d4]">Basketball Dedicated Coverage</td>
+        <td class="p-4 text-[#d4d4d4]">
+          Dedicated to NBA content including season games, playoffs, finals, team performance tracking, and basketball-related updates.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+         <h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Frequently Asked Questions
+</h2>
+
+<div class="space-y-6">
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      What is MethStreams used for?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      MethStreams is designed to help sports fans stay updated with match schedules, event listings, and ongoing sports activities from multiple leagues in a simple format.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      Which sports are available on MethStreams?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      Users can explore a variety of sports including football, basketball, baseball, hockey, UFC, boxing, soccer, and other international competitions in one place.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      Why do people use MethStreams?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      Many fans use MethStreams because it organizes sports information in a clear layout, making it easier to follow different leagues and matches without confusion.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      Does MethStreams cover major leagues?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      Yes, it includes updates from major sports leagues such as NFL, NBA, MLB, NHL, and other popular international tournaments throughout the year.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      Is MethStreams connected with other sports platforms?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      It is often mentioned alongside platforms like BuffStreams, TotalSportek, and NBA Streams because they all provide sports-related information and updates.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="text-[20px] font-semibold text-white mb-2">
+      Can I follow live sports updates on MethStreams?
+    </h3>
+    <p class="text-[#cfcfcf] leading-[30px]">
+      Yes, users can track ongoing matches, schedules, and event details in real time, helping them stay connected with their favorite sports.
+    </p>
+  </div>
+
+</div>
+
+          <h2 class="text-[28px] md:text-[34px] font-bold text-white mb-5 mt-10">
+  Final Thoughts
+</h2>
+
+<p class="text-[16px] leading-[32px] text-[#cfcfcf]">
+  MethStreams is a simple and convenient platform for sports fans who want quick access to match schedules, event details, and ongoing competitions. It brings together information from various sports including football, basketball, baseball, hockey, UFC, boxing, and soccer in one organized space. This makes it easier for users to follow their favorite teams and tournaments without searching across multiple sources. Overall, it offers a smooth and structured way to stay updated with sports action throughout the year.
+</p>
+        </div>
+      </div>
+    </main>
+    <div
+      id="footer-ad"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 z-[9999] w-full flex justify-center px-2 pb-2"
+    >
+      <div class="relative">
+        <button
+          onclick="document.getElementById('footer-ad').style.display='none'"
+          class="absolute -top-3 -right-3 z-50 w-7 h-7 flex items-center justify-center text-white text-sm"
+        >
+          ✕
+        </button>
+
+        <div class="overflow-hidden">
+        
+
+
+
+
+        </div>
+      </div>
+    </div>
+    <footer class="mt-auto bg-[#131320] border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-7 py-7">
+        <div class="flex flex-col lg:flex-row justify-between gap-5">
+          <div class="max-w-2xl">
+            <h2 class="text-lg font-medium text-[#c084fc] tracking-wide">
+              MethStreams
+            </h2>
+
+            <p class="text-[#f9fafb] text-xs mt-2 leading-5">
+  <span class="text-zinc-300 font-medium">Disclaimer:</span>
+  This website does not store, host, or provide any sports streaming content or media files. All sports-related information shown here is gathered from publicly available third-party sources on the internet. We do not own, operate, or control any external links or content referenced on this platform, and we are not responsible for their availability or accuracy. Any data collection, analytics, or tracking activities are managed by external services or advertising partners, not directly by this website.
+</p>
+          </div>
+
+          <div class="flex items-start gap-5 text-xs font-medium">
+            <a
+              href="/privacy"
+              class="text-[#f9fafb] hover:text-[#c084fc] transition"
+            >
+              Privacy Policy
+            </a>
+
+            <a
+              href="/dmca"
+              class="text-[#f9fafb] hover:text-[#c084fc] transition"
+            >
+              DMCA
+            </a>
+
+            <a
+              href="/contact"
+              class="text-[#f9fafb] hover:text-[#c084fc] transition"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-white/10 mt-3 pt-3 flex flex-col sm:flex-row items-center justify-between gap-2"
+        >
+          <p class="text-[#f9fafb] text-xs">
+            © 2026 MethStreams. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
