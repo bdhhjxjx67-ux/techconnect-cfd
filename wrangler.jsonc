@@ -17,8 +17,8 @@
   },
 
   "vars": {
-    "SITE_NAME": "nbabite",
-    "API": "https://opensheet.elk.sh/1vpV6z-RlvUhtLVpzngiHiKavo19VNFPQHuhy1ndJsHI/1",
-    "PUBLIC_BASE_URL": "https://speedsports-cfd.pages.dev"
+    "SITE_NAME": "TotalSportek",
+    "API": "https://opensheet.elk.sh/1Ldxdi913u4D_swrM7nITuM_t20WjVPU9g294xQ4fY_w/1",
+    "PUBLIC_BASE_URL": "https://theedtechplace-info.pages.dev"
   }
 }

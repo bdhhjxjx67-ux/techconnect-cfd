@@ -3,10 +3,10 @@ import slugify from "../utils/slugify";
 export const prerender = false;
 
 export const GET = async () => {
-  const BASE_URL = "https://speedpass.cfd";
+  const BASE_URL = "https://theedtechplace.info";
 
   const API_URL =
-    "https://opensheet.elk.sh/1vpV6z-RlvUhtLVpzngiHiKavo19VNFPQHuhy1ndJsHI/1";
+    "https://opensheet.elk.sh/1Ldxdi913u4D_swrM7nITuM_t20WjVPU9g294xQ4fY_w/1";
 
   const now = new Date().toISOString();
 

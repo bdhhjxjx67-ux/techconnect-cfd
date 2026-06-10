@@ -1,7 +1,7 @@
 export const prerender = true;
 
 export const GET = () => {
-  const baseUrl = "https://speedpass.cfd";
+  const baseUrl = "https://theedtechplace.info";
 
   const body = `
 User-agent: *

@@ -19,7 +19,7 @@ type Match = {
 const { id } = Astro.params;
 
 const res = await fetch(
-  "https://opensheet.elk.sh/1vpV6z-RlvUhtLVpzngiHiKavo19VNFPQHuhy1ndJsHI/1",
+  "https://opensheet.elk.sh/1Ldxdi913u4D_swrM7nITuM_t20WjVPU9g294xQ4fY_w/1",
 );
 
 const matches: Match[] = await res.json();
@@ -37,19 +37,18 @@ if (!match) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>
-      {match.Team1} vs {match.Team2} Live Match Updates | {match.League} Coverage
-      | MethStreams
-    </title>
+  {match.Team1} vs {match.Team2} Match Updates | {match.League} Coverage | TotalSportek
+</title>
 
-    <meta
-      name="description"
-      content={`Follow real-time coverage of ${match.Team1} vs ${match.Team2} in ${match.League}. Get match details, schedules, and ongoing sports updates instantly on MethStreams.`}
-    />
+<meta
+  name="description"
+  content={`Stay updated with ${match.Team1} vs ${match.Team2} in ${match.League}. Explore match schedules, team information, fixture details, and sports coverage on TotalSportek.`}
+/>
 
-    <meta
-      name="keywords"
-      content="MethStreams, live match updates, sports schedules, game tracker, NFL fixtures, NBA games, MLB updates, NHL matches, UFC fights, boxing events, soccer fixtures, BuffStreams, TotalSportek, NBA Streams, sports coverage platform"
-    />
+<meta
+  name="keywords"
+  content={`${match.Team1} vs ${match.Team2}, ${match.League}, TotalSportek, sports updates, match schedules, fixture details, football matches, basketball coverage, UFC events, boxing schedules, baseball games, hockey updates, soccer fixtures, live sports coverage, sports information hub`}
+/>
 
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
@@ -61,55 +60,6 @@ if (!match) {
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="text/javascript" data-cfasync="false">
-      /*<![CDATA[/* */
-      (function () {
-        var f = window,
-          o = "a87676653363e404276efa598a496750",
-          g = [
-            ["siteId", 669 - 556 + 61 + 506 - 86 + 5278574],
-            ["minBid", 0],
-            ["popundersPerIP", "0:1"],
-            ["delayBetween", 0],
-            ["default", "SElHSCBDUE0="],
-            ["defaultPerDay", 0],
-            ["topmostLayer", "auto"],
-          ],
-          e = [
-            "d3d3LmRpc3BsYXl2ZXJ0aXNpbmcuY29tL3lqcXVlcnkuaW1nYXJlYXNlbGVjdC5taW4uY3Nz",
-            "ZDNtem9rdHk5NTFjNXcuY2xvdWRmcm9udC5uZXQvWi94Ym9vdHN0cmFwLWNvbG9ycGlja2VyLm1pbi5qcw==",
-          ],
-          c = -1,
-          s,
-          h,
-          v = function () {
-            clearTimeout(h);
-            c++;
-            if (e[c] && !(1797887577000 < new Date().getTime() && 1 < c)) {
-              s = f.document.createElement("script");
-              s.type = "text/javascript";
-              s.async = !0;
-              var y = f.document.getElementsByTagName("script")[0];
-              s.src = "https://" + atob(e[c]);
-              s.crossOrigin = "anonymous";
-              s.onerror = v;
-              s.onload = function () {
-                clearTimeout(h);
-                f[o.slice(0, 16) + o.slice(0, 16)] || v();
-              };
-              h = setTimeout(v, 5e3);
-              y.parentNode.insertBefore(s, y);
-            }
-          };
-        if (!f[o]) {
-          try {
-            Object.freeze((f[o] = g));
-          } catch (e) {}
-          v();
-        }
-      })();
-      /*]]>/* */
-    </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[#09090f] text-white">
     <header class="bg-[#131320] border-b border-white/5">
@@ -119,7 +69,7 @@ if (!match) {
             href="/"
             class="text-2xl font-bold text-white hover:text-[#c084fc] transition whitespace-nowrap"
           >
-            MethStreams
+            TOTALSPORTEK
           </a>
 
           <a
@@ -255,20 +205,14 @@ if (!match) {
         <div class="flex flex-col lg:flex-row justify-between gap-5">
           <div class="max-w-2xl">
             <h2 class="text-lg font-medium text-[#c084fc] tracking-wide">
-              MethStreams
+              TOTALSPORTEK
             </h2>
 
-            <p class="text-[#f9fafb] text-xs mt-2 leading-5">
-              <span class="text-zinc-300 font-medium">Disclaimer:</span>
-              This website does not store, host, or provide any sports streaming content
-              or media files. All sports-related information shown here is gathered
-              from publicly available third-party sources on the internet. We do not
-              own, operate, or control any external links or content referenced on
-              this platform, and we are not responsible for their availability or
-              accuracy. Any data collection, analytics, or tracking activities are
-              managed by external services or advertising partners, not directly by
-              this website.
-            </p>
+<p class="text-[#f9fafb] text-xs mt-2 leading-5">
+  <span class="text-zinc-300 font-medium">Disclaimer:</span>
+  TotalSportek is an independent sports information platform created for users who follow sports schedules, fixtures, and match-related updates. This website does not host, upload, stream, or distribute any media content. Information displayed here may reference publicly accessible third-party resources available online for informational purposes only. TotalSportek has no ownership, management, or direct affiliation with external websites, services, or content providers. Availability, accuracy, and policies of external platforms remain the responsibility of their respective owners. Certain technologies such as analytics or advertising systems may be operated through independent third-party providers.
+</p>
+
           </div>
 
           <div class="flex items-start gap-5 text-xs font-medium">
@@ -299,7 +243,7 @@ if (!match) {
           class="border-t border-white/10 mt-3 pt-3 flex flex-col sm:flex-row items-center justify-between gap-2"
         >
           <p class="text-[#f9fafb] text-xs">
-            © 2026 MethStreams. All Rights Reserved.
+            © 2026 TotalSportek. All Rights Reserved.
           </p>
         </div>
       </div>
