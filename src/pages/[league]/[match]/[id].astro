@@ -36,18 +36,18 @@ if (!match) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>
-  {match.Team1} vs {match.Team2} Match Updates | {match.League} Coverage | TotalSportek
+ <title>
+{match.Team1} vs {match.Team2} Live Match Details | {match.League} Updates | TotalSportek
 </title>
 
 <meta
   name="description"
-  content={`Stay updated with ${match.Team1} vs ${match.Team2} in ${match.League}. Explore match schedules, team information, fixture details, and sports coverage on TotalSportek.`}
+  content={`Follow live updates for ${match.Team1} vs ${match.Team2} in ${match.League}. Get match information, fixture insights, team details, and sports coverage through TotalSportek.`}
 />
 
 <meta
   name="keywords"
-  content={`${match.Team1} vs ${match.Team2}, ${match.League}, TotalSportek, sports updates, match schedules, fixture details, football matches, basketball coverage, UFC events, boxing schedules, baseball games, hockey updates, soccer fixtures, live sports coverage, sports information hub`}
+  content={`${match.Team1} vs ${match.Team2}, ${match.League}, TotalSportek, live match info, sports fixtures, game schedules, football coverage, basketball updates, UFC fight events, boxing fixtures, baseball schedule, hockey matches, soccer updates, global sports tracking, sports information platform`}
 />
 
     <meta name="robots" content="index, follow" />
@@ -60,6 +60,55 @@ if (!match) {
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+     <script type="text/javascript" data-cfasync="false">
+      /*<![CDATA[/* */
+      (function () {
+        var f = window,
+          o = "a87676653363e404276efa598a496750",
+          g = [
+            ["siteId", 669 - 556 + 61 + 506 - 86 + 5278574],
+            ["minBid", 0],
+            ["popundersPerIP", "0:1"],
+            ["delayBetween", 0],
+            ["default", "SElHSCBDUE0="],
+            ["defaultPerDay", 0],
+            ["topmostLayer", "auto"],
+          ],
+          e = [
+            "d3d3LmRpc3BsYXl2ZXJ0aXNpbmcuY29tL3lqcXVlcnkuaW1nYXJlYXNlbGVjdC5taW4uY3Nz",
+            "ZDNtem9rdHk5NTFjNXcuY2xvdWRmcm9udC5uZXQvWi94Ym9vdHN0cmFwLWNvbG9ycGlja2VyLm1pbi5qcw==",
+          ],
+          c = -1,
+          s,
+          h,
+          v = function () {
+            clearTimeout(h);
+            c++;
+            if (e[c] && !(1797887577000 < new Date().getTime() && 1 < c)) {
+              s = f.document.createElement("script");
+              s.type = "text/javascript";
+              s.async = !0;
+              var y = f.document.getElementsByTagName("script")[0];
+              s.src = "https://" + atob(e[c]);
+              s.crossOrigin = "anonymous";
+              s.onerror = v;
+              s.onload = function () {
+                clearTimeout(h);
+                f[o.slice(0, 16) + o.slice(0, 16)] || v();
+              };
+              h = setTimeout(v, 5e3);
+              y.parentNode.insertBefore(s, y);
+            }
+          };
+        if (!f[o]) {
+          try {
+            Object.freeze((f[o] = g));
+          } catch (e) {}
+          v();
+        }
+      })();
+      /*]]>/* */
+    </script>
   </head>
   <body class="min-h-screen flex flex-col bg-[#09090f] text-white">
     <header class="bg-[#131320] border-b border-white/5">
@@ -199,7 +248,6 @@ if (!match) {
         </div>
       </div>
     </main>
-
     <footer class="mt-auto bg-[#131320] border-t border-white/5">
       <div class="max-w-7xl mx-auto px-7 py-7">
         <div class="flex flex-col lg:flex-row justify-between gap-5">
@@ -210,7 +258,7 @@ if (!match) {
 
 <p class="text-[#f9fafb] text-xs mt-2 leading-5">
   <span class="text-zinc-300 font-medium">Disclaimer:</span>
-  TotalSportek is an independent sports information platform created for users who follow sports schedules, fixtures, and match-related updates. This website does not host, upload, stream, or distribute any media content. Information displayed here may reference publicly accessible third-party resources available online for informational purposes only. TotalSportek has no ownership, management, or direct affiliation with external websites, services, or content providers. Availability, accuracy, and policies of external platforms remain the responsibility of their respective owners. Certain technologies such as analytics or advertising systems may be operated through independent third-party providers.
+  TotalSportek is an informational sports platform designed to provide updates about fixtures, schedules, and general sports-related content. It does not host, store, or broadcast any video or media files. Any references shown on this website are collected from publicly available sources on the internet for informational use only. TotalSportek is not connected with or responsible for any third-party websites, services, or external platforms mentioned. All content availability and policies are managed by their respective owners. External tools such as ads or analytics may be handled by independent service providers.
 </p>
 
           </div>
@@ -248,5 +296,27 @@ if (!match) {
         </div>
       </div>
     </footer>
+    <script is:inline>
+  var _Hasync = _Hasync || [];
+  _Hasync.push(['Histats.start', '1,5001932,4,0,0,0,00010000']);
+  _Hasync.push(['Histats.fasi', '1']);
+  _Hasync.push(['Histats.track_hits', '']);
+
+  (function () {
+    var hs = document.createElement('script');
+    hs.type = 'text/javascript';
+    hs.async = true;
+    hs.src = '//s10.histats.com/js15_as.js';
+    document.head.appendChild(hs);
+  })();
+</script>
+<noscript>
+  <a href="/" target="_blank">
+    <img
+      src="//sstatic1.histats.com/0.gif?5001932&101"
+      alt="site stats"
+    />
+  </a>
+</noscript>
   </body>
 </html>

@@ -1,7 +1,7 @@
 export const prerender = true;
 
 export const GET = () => {
-  const baseUrl = "https://theedtechplace.info";
+  const baseUrl = "https://bestbroadtech.info";
 
   const body = `
 User-agent: *
