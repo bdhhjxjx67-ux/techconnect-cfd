@@ -35,19 +35,19 @@ if (!match) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    
 <title>
-{match.Team1} vs {match.Team2} Live Match Coverage | {match.League} Fixtures & Updates | TotalSportek
+{match.Team1} vs {match.Team2} Live Match Details | {match.League} Schedule, Updates & Coverage | TotalSportek
 </title>
 
 <meta
   name="description"
-  content={`Stay updated with ${match.Team1} facing ${match.Team2} in ${match.League}. Explore match details, team insights, fixture information, and global sports coverage on TotalSportek.`}
+  content={`Get the latest updates on ${match.Team1} vs ${match.Team2} in ${match.League}. View match insights, fixture details, team information, and global sports coverage on TotalSportek.`}
 />
 
 <meta
   name="keywords"
-  content={`${match.Team1} vs ${match.Team2}, ${match.League}, TotalSportek, live sports updates, match fixtures, game schedules, team analysis, football coverage, soccer events, basketball games, UFC fights, boxing events, baseball fixtures, hockey schedule, international sports tracking`}
+  content={`${match.Team1} vs ${match.Team2}, ${match.League}, TotalSportek, live match updates, sports fixtures, match schedule, team preview, football coverage, soccer updates, basketball matches, UFC events, boxing schedule, baseball games, hockey fixtures, international sports coverage, live sports tracking`}
 />
 
     <meta name="robots" content="index, follow" />
@@ -145,6 +145,29 @@ if (!match) {
     </header>
 
     <main class="flex-1 relative z-10 max-w-6xl mx-auto w-full px-4 py-10">
+      <div class="flex justify-center items-center my-6 px-4">
+  <a href="https://discord.com/invite/HA28b5xMTW"
+     target="_blank"
+     class="flex items-center gap-3 bg-[#5865F2] hover:opacity-90 transition-all duration-300 px-6 py-4 rounded-2xl w-full max-w-md justify-center">
+
+    <svg viewBox="0 -28.5 256 256" class="w-8 h-8 flex-shrink-0" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000">
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <g>
+                      <path
+                        d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z"
+                        fill="#fff" fill-rule="nonzero"> </path>
+                    </g>
+                  </g>
+                </svg>
+    
+    <span class="text-white font-semibold text-sm sm:text-base text-center leading-tight">
+  Join TotalSportek Community on Discord
+</span>
+  </a>
+</div>
       <div class="rounded-lg overflow-hidden bg-[#131320] backdrop-blur-xl">
         <div class="p-8 border-b border-white/5">
           <div
@@ -248,7 +271,7 @@ if (!match) {
         </div>
       </div>
     </main>
-    <footer class="mt-auto bg-[#131320] border-t border-white/5">
+ <footer class="mt-auto bg-[#131320] border-t border-white/5">
       <div class="max-w-7xl mx-auto px-7 py-7">
         <div class="flex flex-col lg:flex-row justify-between gap-5">
           <div class="max-w-2xl">
@@ -258,8 +281,9 @@ if (!match) {
 
 <p class="text-[#f9fafb] text-xs mt-2 leading-5">
   <span class="text-zinc-300 font-medium">Disclaimer:</span>
-  TotalSportek is an independent sports information platform created to share updates about match schedules, fixtures, and general sporting content. It does not provide, store, or stream any video or media files. All information displayed is gathered from publicly accessible online sources for reference purposes only. The platform has no affiliation with external websites or third-party services that may appear in content references. Responsibility for external material lies entirely with their respective owners. Any advertising or analytics features are managed by separate service providers.
+  TotalSportek operates as an independent platform focused on providing sports-related information such as match schedules, fixtures, and event updates. It does not host, upload, or stream any form of video or media content. All data shown on the platform is sourced from publicly available references and is intended for informational use only. The website is not officially associated with any external platforms or third-party services mentioned or linked within the content. Any external resources remain the property and responsibility of their respective owners. Advertising and tracking services, if present, are managed by third-party providers.
 </p>
+
           </div>
 
           <div class="flex items-start gap-5 text-xs font-medium">
