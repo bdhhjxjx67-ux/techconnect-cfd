@@ -1,7 +1,7 @@
 export const prerender = true;
 
 export const GET = () => {
-  const baseUrl = "https://techhuntline.cfd";
+  const baseUrl = "https://techconnect.cfd";
 
   const body = `
 User-agent: *

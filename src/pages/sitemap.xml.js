@@ -3,7 +3,7 @@ import slugify from "../utils/slugify";
 export const prerender = false;
 
 export const GET = async () => {
-  const BASE_URL = "https://techhuntline.cfd";
+  const BASE_URL = "https://techconnect.cfd";
 
   const API_URL =
     "https://opensheet.elk.sh/1Ldxdi913u4D_swrM7nITuM_t20WjVPU9g294xQ4fY_w/1";
